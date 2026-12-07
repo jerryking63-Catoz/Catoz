@@ -1,0 +1,9 @@
+{
+  // Cloudflare settings for catoz.net
+  // "name" must match the Cloudflare project (Worker) that serves catoz.net
+  "name": "empty-leaf-88e7",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+}

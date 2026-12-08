@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>CATOZ — Menu</title>
+<meta name="theme-color" content="#14213D">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 83 57'%3E%3Cpolygon points='22.78,29.53 80.74,14 59.96,2 2,17.53' fill='%232E3E62'/%3E%3Cpolygon points='22.78,55.03 80.74,39.5 80.74,14 22.78,29.53' fill='%2314213D'/%3E%3Cpolygon points='22.78,55.03 2,43.03 2,17.53 22.78,29.53' fill='%230A1222'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* W2 Menu Board · rev. 4 (08-Dec-2026: Specification, Leasing / M&R order, Estimation, Auction & Reverse Auction; A1 colors: orange text → Orange Deep #B8530F; rev. 5b: 30° outline cast shadow on title and Level 1; rev. 6: isometric floor grid + port skyline)
+   Level 1 only on the board; click opens its Level 2 in place (one module at a time).
+   "Go to menu" box: name, ID or industry alias → Enter opens the menu. Recent row: last 5 opened.
+   Marker: L1 empty = closed, filled = open · L2 filled + check = the menu you are in.
+   Hover / focus on marker or text: round orange ring + orange text and underline. */
+:root{color-scheme:light;--navy:#14213D;--orange:#F0782A;--orange-deep:#B8530F;--slate:#4A5670;--line:#D5DBE6;--soft:#F3F5F9;--bg:#FFFFFF}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--navy);font:16px/1.55 'Inter',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;overflow-x:clip}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto;width:100%}
+header{height:64px;border-bottom:2px solid var(--navy);flex:none}
+header .wrap{height:100%;display:flex;align-items:center}
+.home{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.wm-s{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.tag-s{font-size:9px;font-weight:600;letter-spacing:.28em;color:var(--slate)}
+.o{color:var(--orange)}
+main{flex:1;padding-block:clamp(28px,4vw,48px)}
+.top{display:grid;grid-template-columns:auto minmax(0,520px);align-items:end;justify-content:space-between;gap:16px 32px;margin-bottom:18px}
+h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+/* Go to menu */
+.go{position:relative}
+.go label{display:block;font-size:13px;font-weight:600;color:var(--slate);margin-bottom:6px}
+.go input{width:100%;height:46px;padding:0 44px 0 14px;font:inherit;font-size:16px;color:var(--navy);border:1.5px solid var(--navy);border-radius:6px;background:#fff;outline:none}
+.go input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(240,120,42,.18)}
+.go kbd{position:absolute;right:12px;bottom:12px;font:600 12px 'Inter',sans-serif;color:var(--slate);border:1px solid var(--line);border-radius:4px;padding:1px 7px}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;list-style:none;margin:0;padding:6px;background:#fff;border:1.5px solid var(--navy);border-radius:6px;box-shadow:0 6px 18px rgba(20,33,61,.12);max-height:340px;overflow:auto}
+.sug li{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:8px 10px;border-radius:4px;cursor:pointer;font-size:15px}
+.sug li .id{color:var(--slate);font-variant-numeric:tabular-nums;font-size:13px}
+.sug li .md{color:var(--slate);font-size:13px;white-space:nowrap}
+.sug li[aria-selected=true]{background:var(--soft);color:var(--orange-deep)}
+.sug li.none{display:block;color:var(--slate);cursor:default}
+mark{background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* Recent */
+.recent{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;min-height:40px;padding-block:6px;margin-bottom:clamp(20px,3vw,32px);border-bottom:1px solid var(--line)}
+.recent .lab{font-size:13px;font-weight:600;color:var(--slate)}
+.recent .empty{font-size:14px;color:var(--slate)}
+/* shared item: marker + underlined text */
+.item{display:flex;align-items:center;gap:10px;min-height:32px;padding:5px 6px;margin:0 -6px;background:none;border:0;border-radius:6px;font:inherit;font-size:14.5px;font-weight:400;letter-spacing:-.005em;line-height:1.35;color:var(--navy);text-align:left;cursor:pointer}
+.recent .item{min-height:30px;padding:4px 6px;font-size:14px}
+.mk{flex:none;width:14px;height:14px;border:1.5px solid var(--navy);border-radius:2px;display:grid;place-items:center;background:#fff;transition:border-color .12s,background .12s,border-radius .12s,transform .12s}
+.mk svg{width:10px;height:10px;opacity:0;transition:opacity .12s}
+.tx{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1.5px;text-underline-offset:4px;transition:color .12s,text-decoration-color .12s}
+.item:hover .mk,.item:focus-visible .mk{border-color:var(--orange);border-radius:50%;transform:scale(1.15)}
+.item:hover .mk svg,.item:focus-visible .mk svg{opacity:.35;color:var(--orange)}
+.item:hover .tx,.item:focus-visible .tx{color:var(--orange-deep);text-decoration-color:var(--orange-deep)}
+.item:focus-visible{outline:2px solid var(--navy);outline-offset:0}
+.item.on .mk{background:var(--navy);border-color:var(--navy)}
+.item.on .mk svg{opacity:1;color:#fff}
+.item.on .tx{font-weight:600}
+.item.on:hover .mk{background:var(--orange);border-color:var(--orange)}
+/* board */
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 32px;align-items:start}
+.mod{border-bottom:1.5px solid var(--navy);padding-bottom:2px}
+.l1{width:calc(100% + 12px);min-height:38px;font-size:16px;font-weight:600;letter-spacing:-.015em}
+.l1.on .tx{font-weight:700}
+.l1 .n{color:var(--slate);font-weight:500;font-size:13px;font-variant-numeric:tabular-nums;margin-left:auto;padding-left:8px}
+.l1.on .mk svg{display:none}
+.l2{list-style:none;margin:0 0 8px 24px;padding:0;display:flex;flex-direction:column}
+.l2 .item{width:calc(100% + 12px)}
+/* cast shadow (rev. 5b): outline-only copy of the text lies on the ground behind it, leaning 30°, nearly full length, fading gently toward the tip */
+.cast{position:relative;display:inline-block;isolation:isolate}
+.cast::after{content:attr(data-text);position:absolute;left:0;top:0;z-index:-1;white-space:nowrap;pointer-events:none;transform-origin:0 90%;transform:skewX(-30deg) scaleY(1.5);color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:1px rgba(20,33,61,.6);-webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.6) 60%,rgba(0,0,0,.3) 100%);mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.6) 60%,rgba(0,0,0,.3) 100%);text-decoration:none}
+h1.cast::after{transform-origin:0 86%;-webkit-text-stroke-width:1.3px}
+/* ground (rev. 6): isometric 30° floor grid fading in toward the bottom + port skyline line drawing along the bottom edge. Decoration only. */
+main{position:relative;overflow:hidden;padding-bottom:clamp(170px,18vw,230px)}
+main>.wrap{position:relative;z-index:1}
+.ground{position:absolute;inset:0;z-index:0;pointer-events:none}
+.ground .floor{position:absolute;inset:0;background-image:repeating-linear-gradient(150deg,rgba(20,33,61,.08) 0 1px,transparent 1px 34px),repeating-linear-gradient(30deg,rgba(20,33,61,.08) 0 1px,transparent 1px 34px);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,transparent 22%,rgba(0,0,0,.55) 60%,#000 100%);mask-image:linear-gradient(to bottom,transparent 0%,transparent 22%,rgba(0,0,0,.55) 60%,#000 100%)}
+.ground .port{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(140px,15vw,200px);opacity:.22}
+/* opened screen (placeholder until each screen is designed) */
+.view .crumb{font-size:14px;color:var(--slate);margin-bottom:10px}
+.view .crumb button{font:inherit;color:var(--navy);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.view .crumb button:hover{color:var(--orange-deep)}
+.view h2{margin:0 0 20px;font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.screen{border:1.5px dashed var(--line);border-radius:8px;min-height:280px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--slate);font-size:15px}
+.screen b{display:block;color:var(--navy);font-size:17px;margin-bottom:4px}
+footer{flex:none;border-top:1px solid var(--line);font-size:13px;color:var(--slate)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:16px}
+footer a{color:var(--navy)}
+footer a:hover{color:var(--orange-deep)}
+@media (max-width:1000px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.top{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:minmax(0,1fr)}.tag-s,.go kbd{display:none}.sug li{grid-template-columns:3.2em minmax(0,1fr)}.sug li .md{display:none}}
+@media (prefers-reduced-motion:reduce){.mk,.mk svg,.tx{transition:none}}
+</style>
+</head>
+<body>
+<header class="gut"><div class="wrap">
+  <a class="home" href="index.html" aria-label="CATOZ home">
+    <svg aria-hidden="true" width="48" height="33" viewBox="0 0 83 57"><polygon points="22.78,29.53 80.74,14 59.96,2 2,17.53" fill="#2E3E62"/><polygon points="22.78,55.03 80.74,39.5 80.74,14 22.78,29.53" fill="#14213D"/><polygon points="22.78,55.03 2,43.03 2,17.53 22.78,29.53" fill="#0A1222"/><line x1="14.05" y1="47.99" x2="14.05" y2="26.49" stroke="#5A6C94"/><line x1="10.73" y1="46.07" x2="10.73" y2="24.57" stroke="#5A6C94"/><g transform="translate(51.76 34.52) skewY(-15)"><text x="0" y="8" text-anchor="middle" font-family="Inter, sans-serif" font-size="22" font-weight="900" fill="#F0782A">C</text></g></svg>
+    <span class="wm-s"><span class="o">C</span>AtoZ</span><span class="tag-s">CONTAINER A TO Z</span>
+  </a>
+</div></header>
+
+<main class="gut"><div class="ground" aria-hidden="true"><div class="floor"></div><svg class="port" viewBox="0 0 1440 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><g fill="none" stroke="#14213D" stroke-width="1.1" stroke-linejoin="round" vector-effect="non-scaling-stroke"><line x1="0" y1="196" x2="1440" y2="196"/><rect x="40" y="180" width="52" height="16"/><line x1="85" y1="183" x2="85" y2="193"/><rect x="40" y="164" width="52" height="16"/><line x1="85" y1="167" x2="85" y2="177"/><rect x="40" y="148" width="52" height="16"/><line x1="85" y1="151" x2="85" y2="161"/><rect x="98" y="180" width="52" height="16"/><line x1="143" y1="183" x2="143" y2="193"/><rect x="98" y="164" width="52" height="16"/><line x1="143" y1="167" x2="143" y2="177"/><rect x="98" y="148" width="52" height="16"/><line x1="143" y1="151" x2="143" y2="161"/><rect x="98" y="132" width="52" height="16"/><line x1="143" y1="135" x2="143" y2="145"/><rect x="156" y="180" width="52" height="16"/><line x1="201" y1="183" x2="201" y2="193"/><rect x="156" y="164" width="52" height="16"/><line x1="201" y1="167" x2="201" y2="177"/><rect x="214" y="180" width="52" height="16"/><line x1="259" y1="183" x2="259" y2="193"/><rect x="214" y="164" width="52" height="16"/><line x1="259" y1="167" x2="259" y2="177"/><rect x="214" y="148" width="52" height="16"/><line x1="259" y1="151" x2="259" y2="161"/><rect x="214" y="132" width="52" height="16"/><line x1="259" y1="135" x2="259" y2="145"/><rect x="296" y="180" width="52" height="16"/><line x1="341" y1="183" x2="341" y2="193"/><rect x="296" y="164" width="52" height="16"/><line x1="341" y1="167" x2="341" y2="177"/><rect x="296" y="148" width="52" height="16"/><line x1="341" y1="151" x2="341" y2="161"/><rect x="354" y="180" width="52" height="16"/><line x1="399" y1="183" x2="399" y2="193"/><rect x="412" y="180" width="52" height="16"/><line x1="457" y1="183" x2="457" y2="193"/><rect x="412" y="164" width="52" height="16"/><line x1="457" y1="167" x2="457" y2="177"/><rect x="412" y="148" width="52" height="16"/><line x1="457" y1="151" x2="457" y2="161"/><line x1="92" y1="196" x2="92" y2="110"/><line x1="270" y1="196" x2="270" y2="110"/><line x1="86" y1="110" x2="276" y2="110"/><line x1="86" y1="116" x2="276" y2="116"/><rect x="160" y="100" width="40" height="10"/><line x1="560" y1="196" x2="560" y2="46"/><line x1="548" y1="46" x2="572" y2="46"/><line x1="548" y1="52" x2="572" y2="52"/><line x1="740" y1="196" x2="748" y2="78"/><line x1="810" y1="196" x2="802" y2="78"/><line x1="744" y1="136" x2="806" y2="136"/><line x1="710" y1="68" x2="970" y2="68"/><line x1="710" y1="74" x2="970" y2="74"/><line x1="760" y1="68" x2="775" y2="24"/><line x1="790" y1="68" x2="775" y2="24"/><line x1="775" y1="24" x2="970" y2="68"/><line x1="775" y1="24" x2="710" y2="68"/><rect x="880" y="74" width="16" height="10"/><line x1="888" y1="84" x2="888" y2="126"/><rect x="870" y="126" width="36" height="12"/><line x1="1010" y1="196" x2="1018" y2="78"/><line x1="1080" y1="196" x2="1072" y2="78"/><line x1="1014" y1="136" x2="1076" y2="136"/><line x1="980" y1="68" x2="1240" y2="68"/><line x1="980" y1="74" x2="1240" y2="74"/><line x1="1030" y1="68" x2="1045" y2="24"/><line x1="1060" y1="68" x2="1045" y2="24"/><line x1="1045" y1="24" x2="1240" y2="68"/><line x1="1045" y1="24" x2="980" y2="68"/><rect x="1150" y="74" width="16" height="10"/><line x1="1158" y1="84" x2="1158" y2="126"/><rect x="1140" y="126" width="36" height="12"/><polyline points="1010,152 1410,152 1380,190 1040,190 1010,152"/><rect x="1030" y="138" width="22" height="14"/><rect x="1052" y="138" width="22" height="14"/><rect x="1074" y="138" width="22" height="14"/><rect x="1096" y="138" width="22" height="14"/><rect x="1118" y="138" width="22" height="14"/><rect x="1140" y="138" width="22" height="14"/><rect x="1162" y="138" width="22" height="14"/><rect x="1184" y="138" width="22" height="14"/><rect x="1206" y="138" width="22" height="14"/><rect x="1228" y="138" width="22" height="14"/><rect x="1250" y="138" width="22" height="14"/><rect x="1272" y="138" width="22" height="14"/><rect x="1294" y="138" width="22" height="14"/><rect x="1316" y="138" width="22" height="14"/><rect x="1030" y="124" width="22" height="14"/><rect x="1052" y="124" width="22" height="14"/><rect x="1074" y="124" width="22" height="14"/><rect x="1096" y="124" width="22" height="14"/><rect x="1118" y="124" width="22" height="14"/><rect x="1140" y="124" width="22" height="14"/><rect x="1162" y="124" width="22" height="14"/><rect x="1184" y="124" width="22" height="14"/><rect x="1206" y="124" width="22" height="14"/><rect x="1228" y="124" width="22" height="14"/><rect x="1250" y="124" width="22" height="14"/><rect x="1272" y="124" width="22" height="14"/><rect x="1294" y="124" width="22" height="14"/><rect x="1316" y="124" width="22" height="14"/><rect x="1350" y="92" width="34" height="60"/><line x1="1350" y1="108" x2="1384" y2="108"/><line x1="1360" y1="92" x2="1360" y2="78"/><line x1="1360" y1="78" x2="1374" y2="78"/><line x1="1374" y1="78" x2="1374" y2="92"/></g></svg></div><div class="wrap">
+  <div class="top">
+    <h1 class="cast" data-text="Menu">Menu</h1>
+    <div class="go">
+      <label for="q">Go to menu</label>
+      <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="Name, number or term — e.g. EOR, 2.6, per diem" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list">
+      <kbd>/</kbd>
+      <ul class="sug" id="sug" role="listbox" hidden></ul>
+    </div>
+  </div>
+  <div class="recent" id="recent"></div>
+  <div class="board" id="board"></div>
+  <section class="view" id="view" hidden></section>
+</div></main>
+
+<footer class="gut"><div class="wrap"><span>© 2026 CATOZ</span><a href="index.html">Back to home</a></div></footer>
+
+<script>
+{
+  // Source: M1 "CATOZ Menu Outline" — modules, menus and search aliases (column F)
+  const MENU = [
+    ['1','Manufacturing',[
+      ['Demand & Supply','demand forecast, supply plan, requirement, procurement'],
+      ['Specification','spec, container specification, technical specification, drawing, ISO type, size type'],
+      ['Order Management','PO, purchase order, new-build order'],
+      ['Inspection','new-build inspection, factory inspection, QC'],
+      ['Delivery','factory delivery, ex-factory']]],
+    ['2','Leasing',[
+      ['Lease Agreement Management','lease contract, master lease, LTL, long term lease, short term, one-way'],
+      ['Inventory Management','stock, inventory, equipment control'],
+      ['Inventory Report','stock report, inventory list'],
+      ['Booking','lease booking, release request'],
+      ['Pick-up (On-hire)','on-hire, release, gate out, pickup'],
+      ['Redelivery Reservation','redelivery, off-hire request, return booking'],
+      ['On-hire / Off-hire Survey','on-hire survey, off-hire survey, condition survey, IICL'],
+      ['Drop-off (Off-hire)','off-hire, return, gate in, redelivery'],
+      ['Rental & Other Charges','per diem, rental, handling charge, DPP, LOLO, lift on lift off, billing'],
+      ['Depot Management','depot, yard']]],
+    ['3','Maintenance (M&R)',[
+      ['Estimation (EOR)','EOR, estimate, estimate of repair, repair estimate, damage, photo estimate'],
+      ['Survey, Adjustment & Approval','joint survey, approval, adjustment'],
+      ['Post-repair Survey','repair completion, post repair inspection'],
+      ['M&R Budget Management','budget, M&R cost'],
+      ['Repair Shop Management','repair vendor, M&R vendor, tariff, labour rate']]],
+    ['4','Free Use',[
+      ['Free Use Offers','free use, surplus empties, empty repositioning, SOC'],
+      ['Search & Request','find empties, SOC request, one-way'],
+      ['Matching & Confirmation','release reference, confirm'],
+      ['Pick-up / Drop-off','release, gate out, gate in'],
+      ['Free Days & Per Diem','free days, detention, per diem'],
+      ['Counterparty Rating','trust score, rating']]],
+    ['5','Disposal',[
+      ['Disposal Candidates','sale candidates, end of life, aged units'],
+      ['Availability','stock for sale, sales availability'],
+      ['Hold for Disposal','sale hold, hold'],
+      ['Group Deal (Bulk Sale)','bulk sale, trading'],
+      ['Individual Deal','single unit sale'],
+      ['Auction & Reverse Auction','auction, reverse auction, bid, tender, buyer tender, RFQ, counter auction']]],
+    ['6','Authentication',[
+      ['Container Title (Ownership)','ownership, title, bill of sale, blockchain'],
+      ['Survey Records','survey history, condition records']]],
+    ['7','Contract Relations',[
+      ['Partner Selection','partners, counterparties, enable partners']]],
+    ['8','Surveyor',[
+      ['Registration','surveyor registration'],
+      ['Selection','appoint surveyor'],
+      ['Survey Order','survey request, survey instruction'],
+      ['Evaluation','surveyor rating, performance'],
+      ['Billing & Payment','survey fee, invoice']]]
+  ];
+  const ALL = [];
+  MENU.forEach(([n, mod, items]) => items.forEach(([name, al], i) => ALL.push({id: n + '.' + (i + 1), n, mod, name, al})));
+  const byId = Object.fromEntries(ALL.map(m => [m.id, m]));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const check = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const RKEY = 'catoz.menu.recent.v3';
+  let recent = [];
+  try { recent = JSON.parse(localStorage.getItem(RKEY) || '[]').filter(id => byId[id]); } catch (e) {}
+  let openMod = null, current = null;
+
+  const board = document.getElementById('board'), view = document.getElementById('view'), rec = document.getElementById('recent');
+  const itemBtn = (m, cls) => '<button type="button" class="item ' + (cls || '') + (current === m.id ? ' on' : '') + '" data-open="' + m.id + '" title="' + m.id + ' · ' + esc(m.mod) + '"><span class="mk">' + check + '</span><span class="tx">' + esc(m.name) + '</span></button>';
+
+  function drawBoard() {
+    board.innerHTML = MENU.map(([n, mod]) => {
+      const on = openMod === n;
+      return '<section class="mod"><button type="button" class="item l1' + (on ? ' on' : '') + '" data-mod="' + n + '" aria-expanded="' + on + '" aria-controls="l2-' + n + '">' +
+        '<span class="mk">' + check + '</span><span class="tx cast" data-text="' + esc(mod) + '">' + esc(mod) + '</span><span class="n">' + n + '</span></button>' +
+        (on ? '<ul class="l2" id="l2-' + n + '">' + ALL.filter(m => m.n === n).map(m => '<li>' + itemBtn(m) + '</li>').join('') + '</ul>' : '') +
+        '</section>';
+    }).join('');
+  }
+  function drawRecent() {
+    rec.innerHTML = '<span class="lab">Recent</span>' + (recent.length ? recent.map(id => itemBtn(byId[id])).join('') : '<span class="empty">Menus you open will appear here.</span>');
+  }
+  function drawView() {
+    const m = byId[current];
+    view.hidden = !m; board.hidden = !!m;
+    if (!m) return;
+    view.innerHTML = '<div class="crumb"><button type="button" data-back>Menu</button> / ' + esc(m.mod) + ' / ' + esc(m.name) + '</div>' +
+      '<h2>' + esc(m.name) + '</h2><div class="screen"><div><b>' + m.id + ' · ' + esc(m.name) + '</b>Screen design pending — this is where the menu will open.</div></div>';
+  }
+  function route() {
+    const h = location.hash.replace('#', '');
+    const id = /^m-\d+-\d+$/.test(h) ? h.slice(2).replace('-', '.') : null;
+    current = id && byId[id] ? id : null;
+    if (current) {
+      openMod = byId[current].n;
+      recent = [current, ...recent.filter(x => x !== current)].slice(0, 5);
+      try { localStorage.setItem(RKEY, JSON.stringify(recent)); } catch (e) {}
+    }
+    drawBoard(); drawRecent(); drawView();
+    window.scrollTo(0, 0);
+  }
+  const openMenu = id => { location.hash = 'm-' + id.replace('.', '-'); };
+
+  document.addEventListener('click', e => {
+    const o = e.target.closest('[data-open]'); if (o) { openMenu(o.dataset.open); return; }
+    const l = e.target.closest('[data-mod]');
+    if (l) { const n = l.dataset.mod; openMod = openMod === n ? null : n; drawBoard(); const b = board.querySelector('[data-mod="' + n + '"]'); if (b) b.focus(); return; }
+    if (e.target.closest('[data-back]')) { history.pushState(null, '', location.pathname + location.search); current = null; drawBoard(); drawRecent(); drawView(); }
+  });
+  window.addEventListener('hashchange', route);
+
+  // Go to menu
+  const q = document.getElementById('q'), sug = document.getElementById('sug');
+  let hits = [], act = 0;
+  const hl = (s, t) => { const i = s.toLowerCase().indexOf(t); return i < 0 ? esc(s) : esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + t.length)) + '</mark>' + esc(s.slice(i + t.length)); };
+  function search() {
+    const t = q.value.trim().toLowerCase();
+    if (!t) { sug.hidden = true; q.setAttribute('aria-expanded', 'false'); return; }
+    hits = ALL.map(m => {
+      const nm = m.name.toLowerCase(), al = m.al.toLowerCase().split(/\s*,\s*/);
+      let s = 0;
+      if (m.id === t) s = 100; else if (m.id.startsWith(t)) s = 80;
+      else if (nm.startsWith(t)) s = 70; else if (al.some(a => a === t)) s = 65;
+      else if (nm.includes(t)) s = 50; else if (al.some(a => a.includes(t))) s = 40;
+      else if (m.mod.toLowerCase().includes(t)) s = 20;
+      return {m, s};
+    }).filter(x => x.s).sort((a, b) => b.s - a.s).slice(0, 8).map(x => x.m);
+    act = 0;
+    sug.innerHTML = hits.length ? hits.map((m, i) => {
+      const alHit = !m.name.toLowerCase().includes(t) && m.al.toLowerCase().includes(t);
+      const alias = alHit ? m.al.split(/\s*,\s*/).find(a => a.toLowerCase().includes(t)) : '';
+      return '<li role="option" id="o' + i + '" aria-selected="' + (i === 0) + '" data-open="' + m.id + '"><span class="id">' + m.id + '</span><span>' + hl(m.name, t) + (alias ? ' <span class="id">· ' + hl(alias, t) + '</span>' : '') + '</span><span class="md">' + esc(m.mod) + '</span></li>';
+    }).join('') : '<li class="none">No menu matches “' + esc(q.value.trim()) + '”.</li>';
+    sug.hidden = false; q.setAttribute('aria-expanded', 'true');
+    q.setAttribute('aria-activedescendant', hits.length ? 'o0' : '');
+  }
+  function move(d) {
+    if (!hits.length) return;
+    act = (act + d + hits.length) % hits.length;
+    sug.querySelectorAll('li').forEach((li, i) => li.setAttribute('aria-selected', i === act));
+    q.setAttribute('aria-activedescendant', 'o' + act);
+    sug.children[act].scrollIntoView({block: 'nearest'});
+  }
+  const close = () => { sug.hidden = true; q.setAttribute('aria-expanded', 'false'); };
+  q.addEventListener('input', search);
+  q.addEventListener('focus', () => { if (q.value.trim()) search(); });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+    else if (e.key === 'Enter' && hits.length && !sug.hidden) { e.preventDefault(); openMenu(hits[act].id); q.value = ''; close(); q.blur(); }
+    else if (e.key === 'Escape') { q.value = ''; close(); }
+  });
+  sug.addEventListener('mousedown', e => e.preventDefault());
+  sug.addEventListener('click', () => { q.value = ''; close(); q.blur(); });
+  q.addEventListener('blur', close);
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement !== q && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }
+  });
+
+  route();
+}
+</script>
+</body>
+</html>

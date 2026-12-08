@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* W1 Landing page · rev. 3 (07-Dec-2026): "Coming soon" badge replaced by ENTER → menu.html */
-:root{color-scheme:light;--navy:#14213D;--orange:#F0782A;--slate:#4A5670;--line:#D5DBE6;--bg:#FFFFFF}
+/* W1 Landing page · rev. 4 (08-Dec-2026): ENTER hover = orange with navy text (A1: no white text on orange) */
+:root{color-scheme:light;--navy:#14213D;--orange:#F0782A;--orange-deep:#B8530F;--slate:#4A5670;--line:#D5DBE6;--bg:#FFFFFF}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--navy);font:16px/1.55 'Inter',system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
@@ -41,7 +41,7 @@ main{flex:1;position:relative;overflow:hidden;display:flex;align-items:center;ju
 .pitch{margin:0;font-size:clamp(16px,2vw,19px);color:var(--slate);max-width:34em;background:rgba(255,255,255,.85);padding:2px 8px}
 .enter{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 30px;border:2px solid var(--navy);border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:16px;letter-spacing:.28em;transition:background .15s,border-color .15s,gap .15s}
 .enter svg{transition:transform .15s}
-.enter:hover,.enter:focus-visible{background:var(--orange);border-color:var(--orange);gap:16px}
+.enter:hover,.enter:focus-visible{background:var(--orange);border-color:var(--orange);color:var(--navy);gap:16px}
 .enter:hover svg{transform:translateX(3px)}
 .enter:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 footer{flex:none;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:16px;font-size:13px;color:var(--slate);position:relative;z-index:2;background:var(--bg)}

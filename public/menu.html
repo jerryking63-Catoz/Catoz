@@ -10,12 +10,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* W2 Menu Board · rev. 2 (07-Dec-2026)
+/* W2 Menu Board · rev. 4 (08-Dec-2026: Specification, Leasing / M&R order, Estimation, Auction & Reverse Auction; A1 colors: orange text → Orange Deep #B8530F)
    Level 1 only on the board; click opens its Level 2 in place (one module at a time).
    "Go to menu" box: name, ID or industry alias → Enter opens the menu. Recent row: last 5 opened.
    Marker: L1 empty = closed, filled = open · L2 filled + check = the menu you are in.
    Hover / focus on marker or text: round orange ring + orange text and underline. */
-:root{color-scheme:light;--navy:#14213D;--orange:#F0782A;--slate:#4A5670;--line:#D5DBE6;--soft:#F3F5F9;--bg:#FFFFFF}
+:root{color-scheme:light;--navy:#14213D;--orange:#F0782A;--orange-deep:#B8530F;--slate:#4A5670;--line:#D5DBE6;--soft:#F3F5F9;--bg:#FFFFFF}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--navy);font:16px/1.55 'Inter',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;overflow-x:clip}
 .gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
@@ -39,7 +39,7 @@ h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.02em
 .sug li{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:8px 10px;border-radius:4px;cursor:pointer;font-size:15px}
 .sug li .id{color:var(--slate);font-variant-numeric:tabular-nums;font-size:13px}
 .sug li .md{color:var(--slate);font-size:13px;white-space:nowrap}
-.sug li[aria-selected=true]{background:var(--soft);color:var(--orange)}
+.sug li[aria-selected=true]{background:var(--soft);color:var(--orange-deep)}
 .sug li.none{display:block;color:var(--slate);cursor:default}
 mark{background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 /* Recent */
@@ -54,7 +54,7 @@ mark{background:none;color:inherit;font-weight:700;text-decoration:underline;tex
 .tx{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1.5px;text-underline-offset:4px;transition:color .12s,text-decoration-color .12s}
 .item:hover .mk,.item:focus-visible .mk{border-color:var(--orange);border-radius:50%;transform:scale(1.15)}
 .item:hover .mk svg,.item:focus-visible .mk svg{opacity:.35;color:var(--orange)}
-.item:hover .tx,.item:focus-visible .tx{color:var(--orange);text-decoration-color:var(--orange)}
+.item:hover .tx,.item:focus-visible .tx{color:var(--orange-deep);text-decoration-color:var(--orange-deep)}
 .item:focus-visible{outline:2px solid var(--navy);outline-offset:0}
 .item.on .mk{background:var(--navy);border-color:var(--navy)}
 .item.on .mk svg{opacity:1;color:#fff}
@@ -72,14 +72,14 @@ mark{background:none;color:inherit;font-weight:700;text-decoration:underline;tex
 /* opened screen (placeholder until each screen is designed) */
 .view .crumb{font-size:14px;color:var(--slate);margin-bottom:10px}
 .view .crumb button{font:inherit;color:var(--navy);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.view .crumb button:hover{color:var(--orange)}
+.view .crumb button:hover{color:var(--orange-deep)}
 .view h2{margin:0 0 20px;font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .screen{border:1.5px dashed var(--line);border-radius:8px;min-height:280px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--slate);font-size:15px}
 .screen b{display:block;color:var(--navy);font-size:17px;margin-bottom:4px}
 footer{flex:none;border-top:1px solid var(--line);font-size:13px;color:var(--slate)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:16px}
 footer a{color:var(--navy)}
-footer a:hover{color:var(--orange)}
+footer a:hover{color:var(--orange-deep)}
 @media (max-width:1000px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.top{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:minmax(0,1fr)}.tag-s,.go kbd{display:none}.sug li{grid-template-columns:3.2em minmax(0,1fr)}.sug li .md{display:none}}
 @media (prefers-reduced-motion:reduce){.mk,.mk svg,.tx{transition:none}}
@@ -116,27 +116,27 @@ footer a:hover{color:var(--orange)}
   const MENU = [
     ['1','Manufacturing',[
       ['Demand & Supply','demand forecast, supply plan, requirement, procurement'],
-      ['Line Availability Check','production slot, factory slot, capacity'],
+      ['Specification','spec, container specification, technical specification, drawing, ISO type, size type'],
       ['Order Management','PO, purchase order, new-build order'],
       ['Inspection','new-build inspection, factory inspection, QC'],
       ['Delivery','factory delivery, ex-factory']]],
     ['2','Leasing',[
-      ['Depot Management','depot, yard'],
+      ['Lease Agreement Management','lease contract, master lease, LTL, long term lease, short term, one-way'],
       ['Inventory Management','stock, inventory, equipment control'],
       ['Inventory Report','stock report, inventory list'],
       ['Booking','lease booking, release request'],
-      ['Lease Agreement Management','lease contract, master lease, LTL, long term lease, short term, one-way'],
       ['Pick-up (On-hire)','on-hire, release, gate out, pickup'],
       ['Redelivery Reservation','redelivery, off-hire request, return booking'],
       ['On-hire / Off-hire Survey','on-hire survey, off-hire survey, condition survey, IICL'],
       ['Drop-off (Off-hire)','off-hire, return, gate in, redelivery'],
-      ['Rental & Other Charges','per diem, rental, handling charge, DPP, LOLO, lift on lift off, billing']]],
+      ['Rental & Other Charges','per diem, rental, handling charge, DPP, LOLO, lift on lift off, billing'],
+      ['Depot Management','depot, yard']]],
     ['3','Maintenance (M&R)',[
-      ['Estimate (EOR)','EOR, estimate of repair, damage, photo estimate'],
-      ['Repair Shop Management','repair vendor, M&R vendor, tariff, labour rate'],
+      ['Estimation (EOR)','EOR, estimate, estimate of repair, repair estimate, damage, photo estimate'],
       ['Survey, Adjustment & Approval','joint survey, approval, adjustment'],
       ['Post-repair Survey','repair completion, post repair inspection'],
-      ['M&R Budget Management','budget, M&R cost']]],
+      ['M&R Budget Management','budget, M&R cost'],
+      ['Repair Shop Management','repair vendor, M&R vendor, tariff, labour rate']]],
     ['4','Free Use',[
       ['Free Use Offers','free use, surplus empties, empty repositioning, SOC'],
       ['Search & Request','find empties, SOC request, one-way'],
@@ -150,7 +150,7 @@ footer a:hover{color:var(--orange)}
       ['Hold for Disposal','sale hold, hold'],
       ['Group Deal (Bulk Sale)','bulk sale, trading'],
       ['Individual Deal','single unit sale'],
-      ['Auction','bid, tender']]],
+      ['Auction & Reverse Auction','auction, reverse auction, bid, tender, buyer tender, RFQ, counter auction']]],
     ['6','Authentication',[
       ['Container Title (Ownership)','ownership, title, bill of sale, blockchain'],
       ['Survey Records','survey history, condition records']]],
@@ -168,7 +168,7 @@ footer a:hover{color:var(--orange)}
   const byId = Object.fromEntries(ALL.map(m => [m.id, m]));
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const check = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const RKEY = 'catoz.menu.recent.v2';
+  const RKEY = 'catoz.menu.recent.v3';
   let recent = [];
   try { recent = JSON.parse(localStorage.getItem(RKEY) || '[]').filter(id => byId[id]); } catch (e) {}
   let openMod = null, current = null;

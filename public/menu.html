@@ -10,7 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* W2 Menu Board · rev. 4 (08-Dec-2026: Specification, Leasing / M&R order, Estimation, Auction & Reverse Auction; A1 colors: orange text → Orange Deep #B8530F; rev. 5b: 30° outline cast shadow on title and Level 1; rev. 6: isometric floor grid + port skyline)
+/* W2 Menu Board · rev. 8 (17-Dec-2026): module 4 Free Use opens its dashboard (freeuse.html). rev. 7 (17-Dec-2026): menu rev. 5 — 9 modules, 44 menus (Contracts widened, Billing & Settlement added, Leasing renumbered), board 3 columns, Level 2 14px (A2), Recent key v4.
+   rev. 4 (08-Dec-2026: Specification, Leasing / M&R order, Estimation, Auction & Reverse Auction; A1 colors: orange text → Orange Deep #B8530F; rev. 5b: 30° outline cast shadow on title and Level 1; rev. 6: isometric floor grid + port skyline)
    Level 1 only on the board; click opens its Level 2 in place (one module at a time).
    "Go to menu" box: name, ID or industry alias → Enter opens the menu. Recent row: last 5 opened.
    Marker: L1 empty = closed, filled = open · L2 filled + check = the menu you are in.
@@ -47,7 +48,7 @@ mark{background:none;color:inherit;font-weight:700;text-decoration:underline;tex
 .recent .lab{font-size:13px;font-weight:600;color:var(--slate)}
 .recent .empty{font-size:14px;color:var(--slate)}
 /* shared item: marker + underlined text */
-.item{display:flex;align-items:center;gap:10px;min-height:32px;padding:5px 6px;margin:0 -6px;background:none;border:0;border-radius:6px;font:inherit;font-size:14.5px;font-weight:400;letter-spacing:-.005em;line-height:1.35;color:var(--navy);text-align:left;cursor:pointer}
+.item{display:flex;align-items:center;gap:10px;min-height:32px;padding:5px 6px;margin:0 -6px;background:none;border:0;border-radius:6px;font:inherit;font-size:14px;font-weight:400;letter-spacing:-.005em;line-height:1.35;color:var(--navy);text-align:left;cursor:pointer}
 .recent .item{min-height:30px;padding:4px 6px;font-size:14px}
 .mk{flex:none;width:14px;height:14px;border:1.5px solid var(--navy);border-radius:2px;display:grid;place-items:center;background:#fff;transition:border-color .12s,background .12s,border-radius .12s,transform .12s}
 .mk svg{width:10px;height:10px;opacity:0;transition:opacity .12s}
@@ -61,7 +62,7 @@ mark{background:none;color:inherit;font-weight:700;text-decoration:underline;tex
 .item.on .tx{font-weight:600}
 .item.on:hover .mk{background:var(--orange);border-color:var(--orange)}
 /* board */
-.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 32px;align-items:start}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 32px;align-items:start}
 .mod{border-bottom:1.5px solid var(--navy);padding-bottom:2px}
 .l1{width:calc(100% + 12px);min-height:38px;font-size:16px;font-weight:600;letter-spacing:-.015em}
 .l1.on .tx{font-weight:700}
@@ -131,7 +132,6 @@ footer a:hover{color:var(--orange-deep)}
       ['Inspection','new-build inspection, factory inspection, QC'],
       ['Delivery','factory delivery, ex-factory']]],
     ['2','Leasing',[
-      ['Lease Agreement Management','lease contract, master lease, LTL, long term lease, short term, one-way'],
       ['Inventory Management','stock, inventory, equipment control'],
       ['Inventory Report','stock report, inventory list'],
       ['Booking','lease booking, release request'],
@@ -139,20 +139,19 @@ footer a:hover{color:var(--orange-deep)}
       ['Redelivery Reservation','redelivery, off-hire request, return booking'],
       ['On-hire / Off-hire Survey','on-hire survey, off-hire survey, condition survey, IICL'],
       ['Drop-off (Off-hire)','off-hire, return, gate in, redelivery'],
-      ['Rental & Other Charges','per diem, rental, handling charge, DPP, LOLO, lift on lift off, billing'],
       ['Depot Management','depot, yard']]],
     ['3','Maintenance (M&R)',[
       ['Estimation (EOR)','EOR, estimate, estimate of repair, repair estimate, damage, photo estimate'],
       ['Survey, Adjustment & Approval','joint survey, approval, adjustment'],
       ['Post-repair Survey','repair completion, post repair inspection'],
       ['M&R Budget Management','budget, M&R cost'],
-      ['Repair Shop Management','repair vendor, M&R vendor, tariff, labour rate']]],
+      ['Repair Shop Management','repair vendor, M&R vendor, repair shop']]],
     ['4','Free Use',[
       ['Free Use Offers','free use, surplus empties, empty repositioning, SOC'],
       ['Search & Request','find empties, SOC request, one-way'],
       ['Matching & Confirmation','release reference, confirm'],
       ['Pick-up / Drop-off','release, gate out, gate in'],
-      ['Free Days & Per Diem','free days, detention, per diem'],
+      ['Free Days Tracking','free days, free time, detention, expiry'],
       ['Counterparty Rating','trust score, rating']]],
     ['5','Disposal',[
       ['Disposal Candidates','sale candidates, end of life, aged units'],
@@ -164,21 +163,28 @@ footer a:hover{color:var(--orange-deep)}
     ['6','Authentication',[
       ['Container Title (Ownership)','ownership, title, bill of sale, blockchain'],
       ['Survey Records','survey history, condition records']]],
-    ['7','Contract Relations',[
-      ['Partner Selection','partners, counterparties, enable partners']]],
+    ['7','Contracts',[
+      ['Partner Selection','partners, counterparties, enable partners'],
+      ['Lease Agreements','lease agreement, lease contract, master lease, LTL, long term lease, short term, one-way'],
+      ['Free Use Terms','free use terms, free days, pick-up credit, drop-off charge, drop-off limit'],
+      ['Service Agreements','tariff, repair tariff, labour rate, LOLO tariff, survey fee, service contract']]],
     ['8','Surveyor',[
       ['Registration','surveyor registration'],
       ['Selection','appoint surveyor'],
       ['Survey Order','survey request, survey instruction'],
-      ['Evaluation','surveyor rating, performance'],
-      ['Billing & Payment','survey fee, invoice']]]
+      ['Evaluation','surveyor rating, performance']]],
+    ['9','Billing & Settlement',[
+      ['Charge Calculation','per diem, rental, handling charge, DPP, LOLO, lift on lift off, recharge, pick-up credit, drop-off charge, billing'],
+      ['Invoices','invoice, billing, debit note, credit note, sale invoice, survey fee'],
+      ['Exchange Rates','exchange rate, FX, agreed rate, currency'],
+      ['Payments & Settlement','payment, settlement, receivable, payable, outstanding']]]
   ];
   const ALL = [];
   MENU.forEach(([n, mod, items]) => items.forEach(([name, al], i) => ALL.push({id: n + '.' + (i + 1), n, mod, name, al})));
   const byId = Object.fromEntries(ALL.map(m => [m.id, m]));
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const check = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const RKEY = 'catoz.menu.recent.v3';
+  const RKEY = 'catoz.menu.recent.v4';
   let recent = [];
   try { recent = JSON.parse(localStorage.getItem(RKEY) || '[]').filter(id => byId[id]); } catch (e) {}
   let openMod = null, current = null;
@@ -222,6 +228,7 @@ footer a:hover{color:var(--orange-deep)}
   document.addEventListener('click', e => {
     const o = e.target.closest('[data-open]'); if (o) { openMenu(o.dataset.open); return; }
     const l = e.target.closest('[data-mod]');
+    if (l && l.dataset.mod === '4') { location.href = 'freeuse.html'; return; }
     if (l) { const n = l.dataset.mod; openMod = openMod === n ? null : n; drawBoard(); const b = board.querySelector('[data-mod="' + n + '"]'); if (b) b.focus(); return; }
     if (e.target.closest('[data-back]')) { history.pushState(null, '', location.pathname + location.search); current = null; drawBoard(); drawRecent(); drawView(); }
   });

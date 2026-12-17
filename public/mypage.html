@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Page · Free Use · CATOZ</title>
+<meta name="description" content="CATOZ My Page for Free Use: saved requests, email alerts, new matches and your offers.">
+<meta name="theme-color" content="#14213D">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 83 57'%3E%3Cpolygon points='22.78,29.53 80.74,14 59.96,2 2,17.53' fill='%232E3E62'/%3E%3Cpolygon points='22.78,55.03 80.74,39.5 80.74,14 22.78,29.53' fill='%2314213D'/%3E%3Cpolygon points='22.78,55.03 2,43.03 2,17.53 22.78,29.53' fill='%230A1222'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* W4 My Page · Free Use · rev. 1 (17-Dec-2026). Shipper and owner sections; preview switch until sign-in exists. Sample data. */
+:root{color-scheme:light;--navy:#14213D;--orange:#F0782A;--deep:#B8530F;--slate:#4A5670;--muted:#6B7489;--line:#D5DBE6;--soft:#F3F5F9}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#fff;color:var(--navy);font:14px/1.45 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+a{color:var(--deep)}a:hover{color:var(--navy)}
+button{font:inherit}
+header{height:64px;border-bottom:2px solid var(--navy);display:flex;align-items:center;gap:12px;padding:0 max(32px,env(safe-area-inset-right,0px)) 0 max(32px,env(safe-area-inset-left,0px))}
+.logo{display:flex;align-items:center;gap:10px;color:var(--navy);text-decoration:none}
+.wm{font-size:24px;font-weight:800;letter-spacing:-.03em}.o{color:var(--orange)}
+.crumb{font-size:14px;color:var(--slate);margin-left:16px}.crumb a{color:var(--slate)}.crumb b{color:var(--navy);font-weight:600}
+.seg{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--slate)}
+.segb{display:flex;padding:3px;background:var(--soft);border-radius:999px;gap:2px}
+.segb button{height:32px;padding:0 14px;border-radius:999px;border:1.5px solid transparent;background:transparent;color:var(--navy);font-size:13px;font-weight:600;cursor:pointer}
+.segb button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.segb button:hover{border-color:var(--orange)}
+.wrap{max-width:1440px;margin:0 auto;padding:40px max(48px,env(safe-area-inset-right,0px)) 72px max(48px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:44px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+h1{margin:0;font-size:24px;line-height:32px;font-weight:600}
+h2{margin:0;font-size:20px;line-height:28px;font-weight:600}
+.sub{margin:4px 0 0;font-size:14px;color:var(--slate)}
+.badge{color:#8A6100;background:#FDF1D2;padding:1px 6px;border-radius:4px;font-size:12px;font-weight:500}
+.st{font-size:12px;font-weight:600;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.st.att{color:#8A6100;background:#FDF1D2}.st.prog{color:#2459B3;background:#E4ECFA}.st.ok{color:#1E7A4F;background:#E3F4EA}
+.key{height:44px;padding:0 20px;border:0;border-radius:4px;background:var(--orange);color:var(--navy);font-size:14px;font-weight:700;cursor:pointer}
+.key:hover{background:var(--navy);color:#fff}
+.btn{height:40px;padding:0 18px;border-radius:4px;font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid var(--navy);background:#fff;color:var(--navy)}
+.btn.dark{background:var(--navy);color:#fff}
+.btn:hover{border-color:var(--orange);color:var(--deep)}.btn.dark:hover{background:var(--orange);border-color:var(--orange);color:var(--navy)}
+.btn.round{border-radius:999px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:20px}
+.kpi{display:block;text-decoration:none;color:var(--navy);border:1.5px solid var(--navy);border-radius:8px;padding:18px 22px}
+.kpi:hover{border-color:var(--orange)}
+.kpi .l{font-size:12px;font-weight:500;color:var(--slate)}
+.kpi .v{font-size:26px;font-weight:700;margin-top:4px;display:flex;align-items:center;gap:8px}
+.kpi .n{font-size:12px;color:var(--slate)}
+section{display:flex;flex-direction:column;gap:16px}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px}
+.note{font-size:12px;color:var(--slate)}
+.scroll{overflow-x:auto}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;min-width:820px}
+thead th{border-bottom:1.5px solid var(--navy);font-size:12px;font-weight:500;color:var(--slate);padding:10px 12px;text-align:left}
+tbody th{text-align:left;font-weight:600;padding:13px 12px}
+tbody td{padding:13px 12px}
+tbody tr:nth-child(even) th,tbody tr:nth-child(even) td{background:#F7F8FB}
+.r{text-align:right}
+tbody th span{font-weight:400;color:var(--slate)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:20px}
+.card{border:1.5px solid var(--navy);border-radius:8px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.card .h{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.card .h b{font-size:16px}.card .h span{font-size:12px;color:var(--slate)}
+.card p{margin:0;font-size:14px;color:var(--slate)}.card p b{color:var(--navy)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media (max-width:640px){header{gap:8px;padding:0 16px}.crumb,.seg .lab{display:none}.wrap{padding:28px 16px 56px;gap:32px}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html" aria-label="CATOZ home page"><svg aria-hidden="true" width="44" height="30" viewBox="0 0 83 57"><polygon points="22.78,29.53 80.74,14 59.96,2 2,17.53" fill="#2E3E62"/><polygon points="22.78,55.03 80.74,39.5 80.74,14 22.78,29.53" fill="#14213D"/><polygon points="22.78,55.03 2,43.03 2,17.53 22.78,29.53" fill="#0A1222"/></svg><span class="wm"><span class="o">C</span>AtoZ</span></a>
+<nav class="crumb" aria-label="Breadcrumb"><a href="menu.html">Menu</a> / <a href="freeuse.html">4 Free Use</a> / <b>My Page</b></nav>
+<div class="seg"><span class="lab">Preview as</span><div class="segb" role="group" aria-label="Preview as"><button type="button" data-v="shipper" aria-pressed="true">Shipper</button><button type="button" data-v="owner" aria-pressed="false">Owner</button></div></div>
+</header>
+
+<div class="wrap">
+<div class="top">
+<div>
+<h1>My Page · Free Use</h1>
+<p class="sub"><span id="intro">Your saved requests, alerts and new matches</span> · <span class="badge">Sample data</span></p>
+</div>
+<button type="button" class="key" id="key">Save a new request</button>
+</div>
+
+<!-- Shipper -->
+<div data-view="shipper" class="kpis">
+<a class="kpi" href="#saved"><div class="l">Saved requests</div><div class="v">3</div><div class="n">alerts by email</div></a>
+<a class="kpi" href="#matches"><div class="l">New matches</div><div class="v">3</div><div class="n">offers since yesterday</div></a>
+<a class="kpi" href="menu.html#m-4-3"><div class="l">Awaiting owner confirmation</div><div class="v">1</div><div class="n">request · 4.3 Matching</div></a>
+<a class="kpi" href="menu.html#m-4-5"><div class="l">Free days ending in 3 days</div><div class="v">5 <span class="st att">Attention</span></div><div class="n">units with you · 4.5</div></a>
+</div>
+
+<section data-view="shipper" id="saved" aria-label="Saved requests and alerts">
+<div class="sh"><h2>Saved requests &amp; alerts</h2><span class="note">Save a sector once. We tell you by email when matching boxes are offered, so you don't have to keep checking.</span></div>
+<div class="scroll"><table>
+<thead><tr><th style="width:26%">Sector</th><th style="width:11%">Size/type</th><th class="r" style="width:11%">Units / month</th><th style="width:18%">Period</th><th style="width:12%">Alert</th><th class="r" style="width:22%">Matching now</th></tr></thead>
+<tbody>
+<tr><th scope="row">KRPUS → NLRTM <span>(Asia → Europe)</span></th><td>40HC</td><td class="r">20</td><td>Jan–Mar 2027</td><td>Email · daily</td><td class="r"><b>2 offers</b> <span class="st prog" style="margin-left:6px">New</span></td></tr>
+<tr><th scope="row">CNSHA → USLAX <span>(Asia → North America)</span></th><td>40GP</td><td class="r">10</td><td>Ongoing</td><td>Email · instant</td><td class="r"><b>1 offer</b></td></tr>
+<tr><th scope="row">Intra-Asia <span>(any port)</span></th><td>20GP</td><td class="r">30</td><td>Ongoing</td><td>Email · daily</td><td class="r" style="color:var(--slate)">None yet</td></tr>
+</tbody>
+</table></div>
+<div><button type="button" class="btn round">+ Save a new request</button></div>
+</section>
+
+<section data-view="shipper" id="matches" aria-label="New matches for you">
+<h2>New matches for you</h2>
+<div class="cards">
+<div class="card"><div class="h"><b>Busan depot KRPUSD001 → Rotterdam</b><span>2 h ago</span></div><p>Owner <b>HMM</b> · 40HC · 30 units · 14 free days · drop-off credit USD 50 · rating 4.6</p><div class="row"><button type="button" class="btn dark">Request units</button><button type="button" class="btn">View offer</button></div></div>
+<div class="card"><div class="h"><b>Gwangyang KRKANT002 → Antwerp</b><span>Yesterday</span></div><p>Owner <b>TEXTN</b> · 40HC · 12 units · 10 free days · no drop-off charge · rating 4.2</p><div class="row"><button type="button" class="btn dark">Request units</button><button type="button" class="btn">View offer</button></div></div>
+</div>
+</section>
+
+<!-- Owner -->
+<div data-view="owner" class="kpis" hidden>
+<a class="kpi" href="#offers"><div class="l">My units on market</div><div class="v">420</div><div class="n">in 14 offers</div></a>
+<a class="kpi" href="menu.html#m-4-3"><div class="l">Booked this month</div><div class="v">310</div><div class="n">units</div></a>
+<a class="kpi" href="menu.html#m-4-3"><div class="l">Awaiting my confirmation</div><div class="v">4 <span class="st att">Attention</span></div><div class="n">requests · 4.3 Matching</div></a>
+<a class="kpi" href="menu.html#m-4-5"><div class="l">Free days ending in 3 days</div><div class="v">12</div><div class="n">units with shippers · 4.5</div></a>
+</div>
+
+<section data-view="owner" id="offers" aria-label="My offers" hidden>
+<h2>My offers</h2>
+<div class="scroll"><table>
+<thead><tr><th style="width:28%">From → drop-off area</th><th style="width:10%">Size/type</th><th class="r" style="width:12%">Offered</th><th class="r" style="width:12%">Booked</th><th class="r" style="width:16%">Shippers alerted</th><th style="width:22%">Status</th></tr></thead>
+<tbody>
+<tr><th scope="row">USLAX depot → Asia</th><td>40HC</td><td class="r">120</td><td class="r">96</td><td class="r">18</td><td><span class="st prog">In progress</span></td></tr>
+<tr><th scope="row">NLRTM depot → Asia</th><td>20GP</td><td class="r">200</td><td class="r">140</td><td class="r">25</td><td><span class="st att">4 requests to confirm</span></td></tr>
+<tr><th scope="row">ESVLC depot → Mediterranean</th><td>40GP</td><td class="r">100</td><td class="r">74</td><td class="r">9</td><td><span class="st ok">Mostly booked</span></td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section data-view="owner" aria-label="Shippers waiting on my sectors" hidden>
+<div class="sh"><h2>Shippers waiting on my sectors</h2><span class="note">Saved requests from shippers that match where your boxes are. They are alerted when you post.</span></div>
+<div class="scroll"><table style="min-width:720px">
+<thead><tr><th style="width:34%">Sector</th><th style="width:14%">Size/type</th><th class="r" style="width:18%">Saved requests</th><th class="r" style="width:18%">Units / month</th><th style="width:16%"></th></tr></thead>
+<tbody>
+<tr><th scope="row">North America → Asia</th><td>40HC</td><td class="r">11</td><td class="r">260</td><td class="r"><a href="menu.html#m-4-1" style="font-weight:600">Post offer →</a></td></tr>
+<tr><th scope="row">Europe → Asia</th><td>20GP</td><td class="r">7</td><td class="r">180</td><td class="r"><a href="menu.html#m-4-1" style="font-weight:600">Post offer →</a></td></tr>
+</tbody>
+</table></div>
+</section>
+
+<div style="font-size:14px"><a href="freeuse.html" style="font-weight:600">← Back to the Free Use dashboard</a></div>
+</div>
+
+<script>
+{
+  const text = {
+    shipper: { intro: 'Your saved requests, alerts and new matches', key: 'Save a new request' },
+    owner: { intro: 'Your offers and the shippers waiting for boxes on your sectors', key: 'Post a Free Use offer' }
+  };
+  const show = view => {
+    document.querySelectorAll('[data-view]').forEach(el => { el.hidden = el.dataset.view !== view; });
+    document.querySelectorAll('.segb button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === view)));
+    document.getElementById('intro').textContent = text[view].intro;
+    document.getElementById('key').textContent = text[view].key;
+  };
+  document.querySelector('.segb').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { show(b.dataset.v); try { history.replaceState(null, '', '#' + b.dataset.v); } catch (err) {} } });
+  show(location.hash === '#owner' ? 'owner' : 'shipper');
+}
+</script>
+</body>
+</html>
